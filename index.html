@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Panchayat Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M8 7h8" />
+            <path d="M8 11h6" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Digital Panchayat</span>
+          <span class="brand-subtitle">Library System</span>
+        </div>
+        <button id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li>
+            <button class="nav-item active" data-view="dashboard" data-title="Dashboard">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="catalogue" data-title="Book Catalogue">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Book Catalogue</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="add-book" data-title="Add New Book">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Add New Book</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="borrowing" data-title="Borrowing Records">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path d="M9 14l2 2 4-4" />
+              </svg>
+              <span>Borrowing Records</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="statistics" data-title="Library Statistics">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M18 17V9" />
+                <path d="M13 17V5" />
+                <path d="M8 17v-3" />
+              </svg>
+              <span>Library Statistics</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="panchayat-badge">
+          <span class="badge-dot"></span>
+          <div>
+            <p class="badge-title">VTU Community Project</p>
+            <p class="badge-sub">Creation of Panchayat Library</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p class="welcome-message">Welcome back, Gram Panchayat Librarian &bull; Knowledge Center</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-pill" id="current-date-pill">Community Portal</div>
+          <div class="profile-chip" title="Librarian Profile">
+            <div class="avatar-placeholder" aria-hidden="true">GP</div>
+            <div class="profile-info">
+              <span class="profile-name">Librarian</span>
+              <span class="profile-role">Panchayat Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="page-title">
+          <!-- Four Statistics Cards -->
+          <div class="stats-grid">
+            <article class="stat-card stat-total">
+              <div class="stat-icon-wrap blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Total Books</span>
+                <strong class="stat-value">1,248</strong>
+                <span class="stat-meta positive">+24 added this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card stat-available">
+              <div class="stat-icon-wrap green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Available Books</span>
+                <strong class="stat-value">1,062</strong>
+                <span class="stat-meta">85.1% ready to borrow</span>
+              </div>
+            </article>
+
+            <article class="stat-card stat-borrowed">
+              <div class="stat-icon-wrap amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Borrowed Books</span>
+                <strong class="stat-value">186</strong>
+                <span class="stat-meta">14 due this week</span>
+              </div>
+            </article>
+
+            <article class="stat-card stat-requests">
+              <div class="stat-icon-wrap navy">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Borrowing Requests</span>
+                <strong class="stat-value">19</strong>
+                <span class="stat-meta">Pending approval</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Actions -->
+          <section class="panel quick-actions-panel" aria-label="Quick Actions">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Quick Actions</h2>
+                <p class="panel-subtitle">Common library management shortcuts</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="action-btn primary" data-navigate="add-book" data-title="Add New Book">
+                <span class="action-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+                <span class="action-text">
+                  <strong>Add a Book</strong>
+                  <small>Register a new title to the catalogue</small>
+                </span>
+              </button>
+
+              <button class="action-btn secondary" data-navigate="catalogue" data-title="Book Catalogue">
+                <span class="action-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                  </svg>
+                </span>
+                <span class="action-text">
+                  <strong>View Catalogue</strong>
+                  <small>Browse all books &amp; shelf status</small>
+                </span>
+              </button>
+
+              <button class="action-btn accent" data-navigate="borrowing" data-title="Borrowing Records">
+                <span class="action-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                  </svg>
+                </span>
+                <span class="action-text">
+                  <strong>View Borrowing Records</strong>
+                  <small>Monitor issued &amp; returned books</small>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Recently Added Books -->
+          <section class="panel" aria-label="Recently Added Books">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recently Added Books</h2>
+                <p class="panel-subtitle">Latest additions to the Panchayat Library collection</p>
+              </div>
+              <button class="link-btn" data-navigate="catalogue" data-title="Book Catalogue">
+                View all &rarr;
+              </button>
+            </div>
+            <div id="recent-books-grid" class="books-grid"></div>
+          </section>
+        </section>
+
+        <!-- BOOK CATALOGUE VIEW -->
+        <section id="view-catalogue" class="view-section" aria-label="Book Catalogue">
+          <div class="panel">
+            <div class="panel-header wrap">
+              <div>
+                <h2 class="panel-title">Digital Book Catalogue</h2>
+                <p class="panel-subtitle">Sample static collection across Panchayat categories</p>
+              </div>
+              <div class="catalogue-controls">
+                <input
+                  id="catalogue-search-input"
+                  type="search"
+                  class="form-input search-input"
+                  placeholder="Search by title, author, or ISBN..."
+                  aria-label="Search books"
+                />
+                <select id="catalogue-category-filter" class="form-input select-input" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Science">Science</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="History">History</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Agriculture">Agriculture</option>
+                  <option value="General Knowledge">General Knowledge</option>
+                  <option value="Children's Books">Children's Books</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button id="clear-filters-btn" type="button" class="btn btn-outline">Clear Filters</button>
+              </div>
+            </div>
+            <div id="catalogue-books-grid" class="books-grid"></div>
+          </div>
+        </section>
+
+        <!-- ADD NEW BOOK VIEW -->
+        <section id="view-add-book" class="view-section" aria-label="Add New Book">
+          <div class="panel form-panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="book-form-title" class="panel-title">Register a New Book</h2>
+                <p id="book-form-subtitle" class="panel-subtitle">Add a new book to the Digital Panchayat Library catalogue</p>
+              </div>
+              <span id="book-form-pill" class="preview-pill">Catalogue Entry</span>
+            </div>
+
+            <form id="add-book-form" class="book-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="book-title">Book Title <span class="required-mark">*</span></label>
+                  <input id="book-title" type="text" class="form-input" placeholder="e.g., Sustainable Farming Practices" required />
+                  <span class="field-error" id="error-book-title"></span>
+                </div>
+                <div class="form-group">
+                  <label for="book-author">Author Name <span class="required-mark">*</span></label>
+                  <input id="book-author" type="text" class="form-input" placeholder="e.g., Dr. M. S. Swaminathan" required />
+                  <span class="field-error" id="error-book-author"></span>
+                </div>
+                <div class="form-group">
+                  <label for="book-isbn">ISBN <span class="optional-mark">(Optional)</span></label>
+                  <input id="book-isbn" type="text" class="form-input" placeholder="e.g., 978-81-234-5678-9" />
+                </div>
+                <div class="form-group">
+                  <label for="book-category">Category <span class="required-mark">*</span></label>
+                  <select id="book-category" class="form-input" required>
+                    <option value="">-- Select Category --</option>
+                    <option value="Science">Science</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="History">History</option>
+                    <option value="Literature">Literature</option>
+                    <option value="Agriculture">Agriculture</option>
+                    <option value="General Knowledge">General Knowledge</option>
+                    <option value="Children's Books">Children's Books</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="error-book-category"></span>
+                </div>
+                <div class="form-group">
+                  <label for="book-publisher">Publisher <span class="optional-mark">(Optional)</span></label>
+                  <input id="book-publisher" type="text" class="form-input" placeholder="e.g., National Book Trust" />
+                </div>
+                <div class="form-group">
+                  <label for="book-year">Publication Year <span class="optional-mark">(Optional)</span></label>
+                  <input id="book-year" type="number" class="form-input" placeholder="e.g., 2024" min="1800" max="2100" />
+                  <span class="field-error" id="error-book-year"></span>
+                </div>
+                <div class="form-group">
+                  <label for="book-copies">Number of Copies <span class="required-mark">*</span></label>
+                  <input id="book-copies" type="number" class="form-input" value="1" min="1" required />
+                  <span class="field-error" id="error-book-copies"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="book-notes">Short Description</label>
+                <textarea id="book-notes" class="form-input" rows="3" placeholder="Brief summary or language details..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button id="cancel-edit-btn" type="button" class="btn btn-outline" hidden>Cancel Edit</button>
+                <button id="clear-form-btn" type="reset" class="btn btn-outline">Clear Form</button>
+                <button id="submit-book-btn" type="submit" class="btn btn-primary">Save Book to Catalogue</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- BORROWING RECORDS VIEW -->
+        <section id="view-borrowing" class="view-section" aria-label="Borrowing Records">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Borrowing Records</h2>
+                <p class="panel-subtitle">Manage borrowing requests, approvals, and book returns</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Borrower's Name</th>
+                    <th>Book Title</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="borrowing-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIBRARY STATISTICS VIEW -->
+        <section id="view-statistics" class="view-section" aria-label="Library Statistics">
+          <div class="stats-overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Collection by Category</h2>
+                  <p id="category-stats-subtitle" class="panel-subtitle">Distribution of books in the Panchayat Library</p>
+                </div>
+              </div>
+              <div id="category-stats-list" class="category-bars"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Library Usage Summary</h2>
+                  <p class="panel-subtitle">Live statistics calculated from catalogue and borrowing records</p>
+                </div>
+              </div>
+              <div class="usage-highlights">
+                <div class="usage-item">
+                  <span class="usage-label">Total Book Copies</span>
+                  <strong id="stat-lib-total" class="usage-value">0</strong>
+                </div>
+                <div class="usage-item">
+                  <span class="usage-label">Available Copies</span>
+                  <strong id="stat-lib-available" class="usage-value green-text">0</strong>
+                </div>
+                <div class="usage-item">
+                  <span class="usage-label">Currently Borrowed Copies</span>
+                  <strong id="stat-lib-borrowed" class="usage-value">0</strong>
+                </div>
+                <div class="usage-item">
+                  <span class="usage-label">Total Borrowing Requests</span>
+                  <strong id="stat-lib-requests" class="usage-value">0</strong>
+                </div>
+                <div class="usage-item usage-item-wide">
+                  <span class="usage-label">Most Popular Category (Based on Borrowing)</span>
+                  <strong id="stat-lib-popular-cat" class="usage-value">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Request Book Modal -->
+  <div id="request-modal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="request-modal-title" class="panel-title">Request a Book</h2>
+          <p class="panel-subtitle">Submit a borrowing request to the Panchayat Library</p>
+        </div>
+        <button id="close-request-modal" type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="request-book-form" class="book-form" novalidate>
+        <input type="hidden" id="req-book-id" />
+        <div class="form-group">
+          <label for="req-book-title">Selected Book</label>
+          <input id="req-book-title" type="text" class="form-input" readonly />
+        </div>
+        <div class="form-group">
+          <label for="req-borrower-name">Borrower's Name <span class="required-mark">*</span></label>
+          <input id="req-borrower-name" type="text" class="form-input" placeholder="e.g., Ramesh Gowda" required />
+          <span class="field-error" id="error-req-borrower-name"></span>
+        </div>
+        <div class="form-group">
+          <label for="req-contact">Contact Number <span class="optional-mark">(Optional)</span></label>
+          <input id="req-contact" type="tel" class="form-input" placeholder="e.g., 9876543210" />
+        </div>
+        <div class="form-group">
+          <label for="req-date">Request Date <span class="required-mark">*</span></label>
+          <input id="req-date" type="date" class="form-input" required />
+          <span class="field-error" id="error-req-date"></span>
+        </div>
+        <div class="form-actions">
+          <button id="cancel-request-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 const BOOKS_STORAGE_KEY = "digital_panchayat_library_books";
 const BORROWING_STORAGE_KEY = "digital_panchayat_library_borrowing_records";
+const MODE_STORAGE_KEY = "digital_panchayat_library_mode";
 
 const DEFAULT_SAMPLE_BOOKS = [
   {
@@ -193,6 +194,7 @@ function saveToStorage(storageKey, data) {
 let books = loadFromStorage(BOOKS_STORAGE_KEY, DEFAULT_SAMPLE_BOOKS);
 let borrowingRecords = loadFromStorage(BORROWING_STORAGE_KEY, DEFAULT_BORROWING_RECORDS);
 let editingBookId = null;
+let currentMode = localStorage.getItem(MODE_STORAGE_KEY) === "admin" ? "admin" : "user";
 
 document.addEventListener("DOMContentLoaded", () => {
   const sidebar = document.getElementById("sidebar");
@@ -203,6 +205,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const navItems = document.querySelectorAll(".nav-item");
   const viewSections = document.querySelectorAll(".view-section");
   const toastEl = document.getElementById("toast");
+
+  const modeButtons = document.querySelectorAll(".mode-btn");
+  const welcomeMessageEl = document.getElementById("welcome-message");
+  const profileAvatarEl = document.getElementById("profile-avatar");
+  const profileNameEl = document.getElementById("profile-name");
+  const profileRoleEl = document.getElementById("profile-role");
+  const borrowingSubtitleEl = document.getElementById("borrowing-subtitle");
 
   const searchInput = document.getElementById("catalogue-search-input");
   const categoryFilter = document.getElementById("catalogue-category-filter");
@@ -288,6 +297,14 @@ document.addEventListener("DOMContentLoaded", () => {
       `
       : "";
 
+    const adminButtonsMarkup =
+      currentMode === "admin"
+        ? `
+          <button type="button" class="btn-card btn-edit" data-action="edit" data-id="${escapeHTML(book.id)}">Edit</button>
+          <button type="button" class="btn-card btn-delete" data-action="delete" data-id="${escapeHTML(book.id)}">Delete</button>
+        `
+        : "";
+
     const actionsMarkup = showFullControls
       ? `
         <div class="book-actions">
@@ -300,8 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
           >
             ${isUnavailable ? "Currently Unavailable" : "Request Book"}
           </button>
-          <button type="button" class="btn-card btn-edit" data-action="edit" data-id="${escapeHTML(book.id)}">Edit</button>
-          <button type="button" class="btn-card btn-delete" data-action="delete" data-id="${escapeHTML(book.id)}">Delete</button>
+          ${adminButtonsMarkup}
         </div>
       `
       : "";
@@ -410,9 +426,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!tbody) return;
 
     if (borrowingRecords.length === 0) {
+      const colCount = currentMode === "admin" ? 6 : 5;
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" style="text-align:center; color: var(--text-muted); padding: 24px;">
+          <td colspan="${colCount}" style="text-align:center; color: var(--text-muted); padding: 24px;">
             No borrowing records found.
           </td>
         </tr>
@@ -422,21 +439,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tbody.innerHTML = borrowingRecords
       .map((rec) => {
-        let actionsHTML = `<span class="muted-text">Completed</span>`;
+        let actionsCellHTML = "";
+        if (currentMode === "admin") {
+          let actionsHTML = `<span class="muted-text">Completed</span>`;
 
-        if (rec.status === "Pending") {
-          actionsHTML = `
-            <div class="table-actions">
-              <button type="button" class="btn-table btn-approve" data-borrow-action="approve" data-id="${escapeHTML(rec.id)}">Approve Request</button>
-              <button type="button" class="btn-table btn-reject" data-borrow-action="reject" data-id="${escapeHTML(rec.id)}">Reject Request</button>
-            </div>
-          `;
-        } else if (rec.status === "Borrowed") {
-          actionsHTML = `
-            <div class="table-actions">
-              <button type="button" class="btn-table btn-return" data-borrow-action="return" data-id="${escapeHTML(rec.id)}">Return Book</button>
-            </div>
-          `;
+          if (rec.status === "Pending") {
+            actionsHTML = `
+              <div class="table-actions">
+                <button type="button" class="btn-table btn-approve" data-borrow-action="approve" data-id="${escapeHTML(rec.id)}">Approve Request</button>
+                <button type="button" class="btn-table btn-reject" data-borrow-action="reject" data-id="${escapeHTML(rec.id)}">Reject Request</button>
+              </div>
+            `;
+          } else if (rec.status === "Borrowed") {
+            actionsHTML = `
+              <div class="table-actions">
+                <button type="button" class="btn-table btn-return" data-borrow-action="return" data-id="${escapeHTML(rec.id)}">Return Book</button>
+              </div>
+            `;
+          }
+          actionsCellHTML = `<td>${actionsHTML}</td>`;
         }
 
         return `
@@ -446,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <td>${escapeHTML(rec.bookTitle)}</td>
             <td>${escapeHTML(rec.requestDate)}</td>
             <td><span class="status-badge ${getStatusBadgeClass(rec.status)}">${escapeHTML(rec.status)}</span></td>
-            <td>${actionsHTML}</td>
+            ${actionsCellHTML}
           </tr>
         `;
       })
@@ -556,9 +577,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function navigateTo(viewId, titleText) {
     if (viewId === "add-book") {
+      if (currentMode !== "admin") {
+        showToast("Switch to Admin Mode to add or edit books.", "info");
+        return;
+      }
       setFormMode(null);
     }
     switchView(viewId, titleText);
+  }
+
+  /**
+   * Switch between User Mode (reader view) and Admin Mode (librarian management).
+   */
+  function setAppMode(mode, notify = false) {
+    currentMode = mode === "admin" ? "admin" : "user";
+    localStorage.setItem(MODE_STORAGE_KEY, currentMode);
+
+    document.body.classList.toggle("mode-user", currentMode === "user");
+    document.body.classList.toggle("mode-admin", currentMode === "admin");
+
+    modeButtons.forEach((btn) => {
+      const isActive = btn.dataset.mode === currentMode;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    if (currentMode === "admin") {
+      if (welcomeMessageEl) {
+        welcomeMessageEl.textContent = "Welcome back, Gram Panchayat Librarian \u2022 Admin Controls Enabled";
+      }
+      if (profileAvatarEl) profileAvatarEl.textContent = "GP";
+      if (profileNameEl) profileNameEl.textContent = "Librarian";
+      if (profileRoleEl) profileRoleEl.textContent = "Panchayat Admin";
+      if (borrowingSubtitleEl) {
+        borrowingSubtitleEl.textContent = "Manage borrowing requests, approvals, and book returns";
+      }
+    } else {
+      if (welcomeMessageEl) {
+        welcomeMessageEl.textContent = "Welcome, Village Reader \u2022 Digital Panchayat Library";
+      }
+      if (profileAvatarEl) profileAvatarEl.textContent = "VM";
+      if (profileNameEl) profileNameEl.textContent = "Reader";
+      if (profileRoleEl) profileRoleEl.textContent = "Village Member";
+      if (borrowingSubtitleEl) {
+        borrowingSubtitleEl.textContent = "View borrowing requests and current book status";
+      }
+
+      const addBookSection = document.getElementById("view-add-book");
+      if (addBookSection && addBookSection.classList.contains("active")) {
+        setFormMode(null);
+        switchView("dashboard", "Dashboard");
+      }
+    }
+
+    refreshAllViews();
+
+    if (notify) {
+      showToast(
+        currentMode === "admin"
+          ? "Switched to Admin Mode: Librarian management features enabled."
+          : "Switched to User Mode: Showing reader features only.",
+        "info"
+      );
+    }
   }
 
   function setFormMode(bookToEdit) {
@@ -593,6 +674,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function startEditBook(bookId) {
+    if (currentMode !== "admin") return;
     const book = books.find((item) => item.id === bookId);
     if (!book) return;
     setFormMode(book);
@@ -600,6 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function deleteBook(bookId) {
+    if (currentMode !== "admin") return;
     const book = books.find((item) => item.id === bookId);
     if (!book) return;
 
@@ -654,6 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * Approve a pending borrowing request and decrement available copies by 1.
    */
   function approveRequest(requestId) {
+    if (currentMode !== "admin") return;
     const record = borrowingRecords.find((rec) => rec.id === requestId);
     if (!record || record.status !== "Pending") return;
 
@@ -676,6 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * Reject a pending borrowing request without changing book availability.
    */
   function rejectRequest(requestId) {
+    if (currentMode !== "admin") return;
     const record = borrowingRecords.find((rec) => rec.id === requestId);
     if (!record || record.status !== "Pending") return;
 
@@ -689,6 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * Mark a borrowed book as returned and restore 1 available copy.
    */
   function returnBook(requestId) {
+    if (currentMode !== "admin") return;
     const record = borrowingRecords.find((rec) => rec.id === requestId);
     if (!record || record.status !== "Borrowed") return;
 
@@ -1001,5 +1087,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  refreshAllViews();
+  modeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.mode !== currentMode) {
+        setAppMode(btn.dataset.mode, true);
+      }
+    });
+  });
+
+  setAppMode(currentMode, false);
 });

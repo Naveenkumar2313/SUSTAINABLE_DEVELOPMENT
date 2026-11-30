@@ -53,7 +53,7 @@
               <span>Book Catalogue</span>
             </button>
           </li>
-          <li>
+          <li data-admin-only>
             <button class="nav-item" data-view="add-book" data-title="Add New Book">
               <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 5v14M5 12h14" />
@@ -110,17 +110,21 @@
           </button>
           <div>
             <h1 id="page-title" class="page-title">Dashboard</h1>
-            <p class="welcome-message">Welcome back, Gram Panchayat Librarian &bull; Knowledge Center</p>
+            <p id="welcome-message" class="welcome-message">Welcome, Village Reader &bull; Digital Panchayat Library</p>
           </div>
         </div>
 
         <div class="topbar-right">
+          <div class="mode-toggle" role="group" aria-label="Portal Mode">
+            <button type="button" class="mode-btn active" data-mode="user" aria-pressed="true">User Mode</button>
+            <button type="button" class="mode-btn" data-mode="admin" aria-pressed="false">Admin Mode</button>
+          </div>
           <div class="date-pill" id="current-date-pill">Community Portal</div>
-          <div class="profile-chip" title="Librarian Profile">
-            <div class="avatar-placeholder" aria-hidden="true">GP</div>
+          <div class="profile-chip" title="Active Portal Role">
+            <div id="profile-avatar" class="avatar-placeholder" aria-hidden="true">VM</div>
             <div class="profile-info">
-              <span class="profile-name">Librarian</span>
-              <span class="profile-role">Panchayat Admin</span>
+              <span id="profile-name" class="profile-name">Reader</span>
+              <span id="profile-role" class="profile-role">Village Member</span>
             </div>
           </div>
         </div>
@@ -197,7 +201,7 @@
               </div>
             </div>
             <div class="quick-actions-grid">
-              <button class="action-btn primary" data-navigate="add-book" data-title="Add New Book">
+              <button class="action-btn primary" data-admin-only data-navigate="add-book" data-title="Add New Book">
                 <span class="action-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M5 12h14" />
@@ -365,7 +369,7 @@
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">Borrowing Records</h2>
-                <p class="panel-subtitle">Manage borrowing requests, approvals, and book returns</p>
+                <p id="borrowing-subtitle" class="panel-subtitle">View borrowing requests and current book status</p>
               </div>
             </div>
             <div class="table-responsive">
@@ -377,7 +381,7 @@
                     <th>Book Title</th>
                     <th>Request Date</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th data-admin-only>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="borrowing-table-body"></tbody>

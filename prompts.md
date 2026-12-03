@@ -9,6 +9,8 @@ A structured prompt guide for building the **Digital Panchayat Library** web app
 - [Prompt 3 – Add LocalStorage and book management](#prompt-3--add-localstorage-and-book-management)
 - [Prompt 4 – Implement borrowing, returning and search](#prompt-4--implement-borrowing-returning-and-search)
 - [Prompt 5 – Final design, testing and documentation](#prompt-5--final-design-testing-and-documentation)
+- [Prompt 6 – Build the Flask backend and SQLite database](#prompt-6--build-the-flask-backend-and-sqlite-database)
+- [Prompt 7 – Connect the existing frontend to Flask APIs](#prompt-7--connect-the-existing-frontend-to-flask-apis)
 
 ---
 
@@ -380,3 +382,223 @@ Clearly state that this is a frontend-only academic prototype. Data is stored in
 Do not add authentication, cloud storage, backend services, databases or external APIs.
 
 Preserve all existing functionality.
+
+---
+
+## Prompt 6 – Build the Flask backend and SQLite database
+
+I have already developed a complete frontend web application using HTML, CSS and vanilla JavaScript.
+
+I now want to convert this existing frontend-only application into a full-stack application.
+
+Build a backend using **Python**, **Flask** and **SQLite**.
+
+> **IMPORTANT:** This is a generic instruction. Do not assume that my application is a library, student portal, inventory system or any other specific type of application.
+
+First, inspect my entire existing project.
+
+### Step 1 – Understand the Existing Application
+- Examine all existing HTML, CSS and JavaScript files.
+- Identify the main data entities managed by the application.
+- Identify all fields associated with each entity.
+- Understand how records are currently created, displayed, edited and deleted.
+- Identify relationships between different entities, if any.
+- Examine how LocalStorage is currently being used.
+- Understand the existing application functionality before designing the backend.
+
+> Do not invent unrelated entities or features.
+
+### Step 2 – Create the Backend
+Create a `backend/` folder containing:
+
+```text
+backend/
+    app.py
+    database.py
+    requirements.txt
+    schema.sql
+```
+
+You may create additional Python files only when genuinely necessary.
+
+**Use:**
+- Python 3
+- Flask
+- SQLite
+- Python's built-in `sqlite3` module
+- `Flask-CORS` for frontend-backend communication when required
+
+> Do not use Django, FastAPI, SQLAlchemy or any other backend framework or ORM.
+
+### Step 3 – Database Design
+Based on the existing frontend data structures:
+- Design appropriate SQLite tables.
+- Use meaningful table and column names.
+- Assign primary keys.
+- Add foreign keys wherever relationships exist.
+- Use appropriate data types.
+- Define sensible default values.
+- Add necessary constraints.
+- Avoid unnecessary database tables.
+
+Create the database automatically when the backend starts for the first time.
+
+> Do not create a database that is specific to an example project. The database must represent my actual application's data.
+
+### Step 4 – Create REST API Endpoints
+Implement appropriate REST API endpoints for all major data entities identified in my existing application.
+
+Support the following operations wherever applicable:
+- **GET:**
+  - Retrieve all records.
+  - Retrieve a specific record by ID.
+- **POST:**
+  - Create a new record.
+- **PUT:**
+  - Update an existing record.
+- **DELETE:**
+  - Delete a record.
+
+Also provide:
+- `GET /api/health` — This endpoint should confirm that the backend is running and the database is accessible.
+
+Use appropriate HTTP methods and status codes. Return responses in JSON format.
+
+### Step 5 – Validation and Error Handling
+- Validate incoming request data.
+- Check required fields.
+- Validate data types and values.
+- Handle missing records.
+- Handle invalid requests.
+- Handle database errors.
+- Return meaningful JSON error messages.
+- Use parameterized SQL queries to prevent SQL injection.
+
+Ensure that related operations maintain database consistency.
+
+### Step 6 – Project Safety
+- Do not delete or overwrite my existing frontend files.
+- Do not remove existing application features.
+- Do not introduce authentication or user accounts.
+- Do not add cloud services or external APIs.
+- Do not hardcode example application data into the backend.
+- Keep the backend beginner-friendly and readable.
+
+### Step 7 – Documentation
+Provide:
+- The final backend folder structure.
+- A description of each database table.
+- A list of API endpoints with HTTP methods.
+- Sample JSON request and response formats.
+- Installation instructions.
+- Commands to start the Flask server.
+
+Update `requirements.txt` with the required Python dependencies.
+
+The backend must be functional and ready to connect to my existing frontend.
+
+Before finishing, test the database initialization and all API endpoints.
+
+---
+
+## Prompt 7 – Connect the existing frontend to Flask APIs
+
+Now connect my existing frontend application to the Flask backend and SQLite database created in the previous step.
+
+> **IMPORTANT:** My application may belong to any domain. Do not assume a particular project type.
+
+Inspect the existing frontend and backend before making changes.
+
+### Step 1 – Understand the Existing Implementation
+- Examine all frontend files.
+- Examine the Flask API routes.
+- Examine the database schema.
+- Identify how each frontend feature currently manages its data.
+- Map the existing frontend data operations to the corresponding backend API endpoints.
+
+> Do not redesign the application.
+
+### Step 2 – Replace LocalStorage with Backend Communication
+The application currently uses JavaScript and LocalStorage to manage its data.
+
+Replace the LocalStorage-based data operations with actual API requests wherever application records are involved.
+
+Use JavaScript's built-in `fetch()` function.
+
+Implement:
+
+1. **Read Data:**
+   - Fetch records from the Flask backend.
+   - Display the retrieved records in the existing interface.
+   - Load data when the application starts.
+   - Retrieve updated records whenever necessary.
+2. **Create Data:**
+   - Send new form submissions to the appropriate `POST` API.
+   - Receive the server response.
+   - Update the frontend after successful creation.
+3. **Update Data:**
+   - Send modified records using `PUT` requests.
+   - Refresh the relevant frontend components after successful updates.
+4. **Delete Data:**
+   - Send `DELETE` requests to the backend.
+   - Remove deleted records from the interface after successful deletion.
+5. **Related Operations:**
+   - Connect all existing related operations to their appropriate backend APIs.
+   - Ensure that changes in one entity are reflected in related frontend components.
+
+### Step 3 – Frontend User Experience
+Preserve the existing design and functionality.
+
+Add:
+- Loading indicators while fetching data.
+- Success notifications after successful operations.
+- Error notifications when API requests fail.
+- Appropriate empty states when no records exist.
+- Confirmation before destructive operations.
+
+Disable or prevent duplicate submissions while a request is processing.
+
+Do not silently ignore API errors.
+
+### Step 4 – Configuration
+- Use a clearly defined `API_BASE_URL` configuration.
+- Set it to `http://127.0.0.1:5000` by default.
+- Ensure `Flask-CORS` is configured if the frontend and backend run on separate local development ports.
+- Do not hardcode API URLs throughout multiple JavaScript functions.
+
+### Step 5 – Data Consistency
+- SQLite must become the main source of truth.
+- Do not continue using LocalStorage as the primary database.
+- Do not save new application records exclusively in LocalStorage.
+- Ensure refreshing the browser retrieves the latest records from SQLite through the APIs.
+- Do not overwrite existing backend records with frontend sample data.
+- If existing LocalStorage records contain useful user-created data, preserve them and explain how to migrate them before removing the old storage logic.
+
+### Step 6 – Test the Complete Application
+Test the following:
+- Frontend loads correctly.
+- Backend connects successfully.
+- Database records are retrieved and displayed.
+- New records can be created.
+- Existing records can be updated.
+- Records can be deleted.
+- All existing application features continue working.
+- Data persists after browser refresh.
+- API failures are handled gracefully.
+- Related records remain consistent.
+
+### Step 7 – Final Documentation
+Update `README.md` with:
+- Application architecture.
+- Frontend technologies.
+- Backend technologies.
+- Database information.
+- API communication flow.
+- Installation instructions.
+- How to start the backend.
+- How to start the frontend.
+- How to test the application.
+
+Do not introduce React, additional frameworks, authentication, cloud services or unrelated features.
+
+The final result must be my original frontend application fully connected to a working Flask backend and SQLite database.
